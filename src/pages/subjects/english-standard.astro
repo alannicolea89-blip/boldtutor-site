@@ -7,6 +7,8 @@ import CTA from '../../components/CTA.astro';
 import { googleReviews } from '../../data/googleReviews';
 import { reviewRatingSchema } from '../../utils/reviewSchema';
 import { baseUrl } from '../../utils/url';
+import InPersonBadge from '../../components/InPersonBadge.astro';
+import InPersonNote from '../../components/InPersonNote.astro';
 
 const description = 'Private HSC English Standard tutor in Sydney and online. One-on-one support for Human Experiences, Language Identity and Culture, Close Study of Literature, and Craft of Writing. Sessions in Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -115,10 +117,11 @@ const textsTeaching = [
         I provide one-on-one tutoring across all four modules. Sessions are built around your specific prescribed texts, your school assessments, and the areas where your writing needs the most work.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $90 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>From $75 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"

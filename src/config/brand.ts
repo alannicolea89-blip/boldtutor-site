@@ -17,7 +17,7 @@ export const brand = {
   name: 'Boldtutor',
   tagline: 'Private tutoring for HSC and university students in Sydney.',
   description:
-    'Private English tutor in Sydney offering HSC English tutoring, English language tutoring, and online English tutoring. Serving Glebe, Liverpool, Mortdale, and Western Sydney. Sessions from 1 hour, face-to-face or online.',
+    'Private English tutor in Sydney offering HSC English tutoring, English language tutoring, and online English tutoring. Serving Glebe, Liverpool, Mortdale, and Western Sydney. Online sessions from 1 hour; in-person sessions from 90 minutes, quoted individually.',
   url: 'https://boldtutor.com.au',
   locale: 'en_AU',
 

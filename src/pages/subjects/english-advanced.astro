@@ -7,6 +7,8 @@ import CTA from '../../components/CTA.astro';
 import { googleReviews } from '../../data/googleReviews';
 import { reviewRatingSchema } from '../../utils/reviewSchema';
 import { baseUrl } from '../../utils/url';
+import InPersonBadge from '../../components/InPersonBadge.astro';
+import InPersonNote from '../../components/InPersonNote.astro';
 
 const description = 'Expert HSC English Advanced tutor in Sydney and online. Essay writing, Module A Textual Conversations, Module B Critical Study of Literature, Module C Craft of Writing, and Human Experiences. One-on-one sessions in Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -115,10 +117,11 @@ const textsTeaching = [
         I provide one-on-one tutoring across all four modules, tailored to your school's specific prescribed texts. Whether you are working on essay structure, deepening your analysis of a prescribed text, or developing your creative writing for Module C, sessions are focused on the skills you need and the assessment you have coming up.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $90 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>From $75 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"

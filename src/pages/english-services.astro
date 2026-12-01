@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
 import CTA from '../components/CTA.astro';
 import { baseUrl } from '../utils/url';
+import InPersonBadge from '../components/InPersonBadge.astro';
+import InPersonNote from '../components/InPersonNote.astro';
 
 const description = 'Private English tutor in Sydney. HSC English Advanced, Standard and Extension tutoring, high school English, NAPLAN prep and ESL lessons. Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -41,10 +43,11 @@ const englishReviews = [
         Whether you're preparing for the HSC, building skills through high school, working towards NAPLAN, or learning English as a new language, I provide tailored one-on-one sessions designed around your specific goals. With years of experience helping students across all levels, I give you the focused guidance and feedback you need to improve and succeed.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $70 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>From $55 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"

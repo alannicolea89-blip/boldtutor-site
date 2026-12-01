@@ -1,0 +1,27 @@
+---
+/**
+ * Short in-person price badge for the price strips under page headings.
+ * Links to the full explanation on the prices page (#in-person).
+ */
+import { pricing } from '../config/pricing';
+import { baseUrl } from '../utils/url';
+
+interface Props {
+  /** Set false on the prices page itself, where the explainer is already in view. */
+  linked?: boolean;
+}
+
+const { linked = true } = Astro.props;
+const label = `${pricing.inPerson.badge} (${pricing.inPerson.minimum})`;
+---
+
+{linked ? (
+  <a
+    href={`${baseUrl('/prices')}#in-person`}
+    class="underline decoration-dotted underline-offset-4 transition-opacity hover:opacity-80"
+  >
+    {label}
+  </a>
+) : (
+  <span>{label}</span>
+)}

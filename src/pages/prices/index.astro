@@ -3,6 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Banner from '../../components/Banner.astro';
+import InPersonQuote from '../../components/InPersonQuote.astro';
+import DiscountCallout from '../../components/DiscountCallout.astro';
+import CancellationPolicy from '../../components/CancellationPolicy.astro';
 import { baseUrl } from '../../utils/url';
 
 const mhFeatures = [
@@ -16,19 +19,19 @@ const mhFeatures = [
 const socOptions = [
   {
     title: 'HSC Exam Preparation',
-    price: '$65 / hr online · from $80 / hr in-person',
+    price: '$65 / hr online · in-person by quote',
     description: 'Structured prep for Sections I, II, and III of the HSC Society and Culture exam.',
     href: baseUrl('/subjects/society-and-culture'),
   },
   {
     title: 'Yr 11 Assignment Help',
-    price: '$75 / hr online · from $90 / hr in-person',
+    price: '$75 / hr online · in-person by quote',
     description: 'Support for Year 11 assessment tasks, research methods, and social theory writing.',
     href: baseUrl('/subjects/society-and-culture'),
   },
   {
     title: 'PIP Support (Yr 12)',
-    price: '$95 / hr online · from $110 / hr in-person',
+    price: '$95 / hr online · in-person by quote',
     description: 'Specialist support for the Personal Interest Project — topic, methodology, writing, and editing.',
     href: baseUrl('/subjects/society-and-culture'),
   },
@@ -37,31 +40,31 @@ const socOptions = [
 const englishOptions = [
   {
     title: 'Primary School (Yr 3–6)',
-    price: '$55 / hr online · from $70 / hr in-person',
+    price: '$55 / hr online · in-person by quote',
     description: 'NAPLAN, selective school readiness, reading comprehension, and writing.',
     href: baseUrl('/subjects/primary-school-english'),
   },
   {
     title: 'High School (Yr 7–10)',
-    price: '$65 / hr online · from $75 / hr in-person',
+    price: '$65 / hr online · in-person by quote',
     description: 'Essay skills, comprehension, creative writing, and school assessment preparation.',
     href: baseUrl('/prices/english-yr7-11'),
   },
   {
     title: 'HSC English – Yr 11',
-    price: '$70 / hr online · from $80 / hr in-person',
+    price: '$70 / hr online · in-person by quote',
     description: 'Common Module, Modules A, B, C — essay coaching, text analysis, and trial preparation.',
     href: baseUrl('/prices/hsc-english'),
   },
   {
     title: 'HSC English – Yr 12',
-    price: '$75 / hr online · from $90 / hr in-person',
+    price: '$75 / hr online · in-person by quote',
     description: 'Personalised guidance for HSC English Advanced, Standard, and Extension. Exam preparation.',
     href: baseUrl('/prices/hsc-english'),
   },
   {
     title: 'Learn English',
-    price: '$75 / hr online · from $90 / hr in-person',
+    price: '$75 / hr online · in-person by quote',
     description: 'Speak, write, and read English with a bilingual tutor (Spanish). All levels welcome.',
     href: baseUrl('/prices/learn-english'),
   },
@@ -70,7 +73,7 @@ const englishOptions = [
 
 <BaseLayout
   title="Prices & Offers"
-  description="Boldtutor tutoring prices in Sydney. English from $55/hr online (tiered by year level), Society &amp; Culture from $65/hr online (tiered by service type), Modern History $85/hr online (from $100 in-person). No lock-in deposits."
+  description="Boldtutor tutoring prices in Sydney. English from $55/hr online (tiered by year level), Society &amp; Culture from $65/hr online (tiered by service type), Modern History $85/hr online. In-person sessions across Sydney are quoted individually with a 90-minute minimum. No lock-in deposits."
 >
   <Header slot="header" />
 
@@ -84,9 +87,12 @@ const englishOptions = [
         <span class="text-topper font-bold uppercase tracking-widest text-accent">Tutoring rates</span>
         <h2 class="mt-2 font-heading text-h2 font-bold uppercase text-text">Simple, transparent pricing</h2>
         <p class="mt-3 text-text-muted leading-relaxed">
-          Private one-on-one sessions at your location in Sydney or online. No lock-in term deposits — pay only for the sessions you book.
+          Private one-on-one sessions at your location in Sydney or online. Online rates are fixed and listed below; in-person sessions are quoted individually. There are no lock-in term deposits, so you pay only for the sessions you book.
         </p>
       </div>
+
+      <!-- ── IN-PERSON QUOTING ──────────────────────────────── -->
+      <InPersonQuote class="mb-10" />
 
       <!-- ── ENGLISH ────────────────────────────────────────── -->
       <div class="rounded-xl border border-border bg-white p-6 shadow-sm">
@@ -96,7 +102,7 @@ const englishOptions = [
               <h2 class="font-heading text-xl font-bold uppercase text-text">English</h2>
               <span class="rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-primary-fg">Most Popular</span>
             </div>
-            <p class="mt-1 text-sm text-text-muted">One-on-one in-person (Sydney) or online — rates vary by year level.</p>
+            <p class="mt-1 text-sm text-text-muted">Online rates vary by year level. In-person sessions in Sydney are quoted individually, with a 90-minute minimum.</p>
           </div>
           <a
             href="https://wa.me/61416419270"
@@ -126,7 +132,7 @@ const englishOptions = [
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 class="font-heading text-xl font-bold uppercase text-text">Society &amp; Culture</h2>
-            <p class="mt-1 text-sm text-text-muted">HSC Society &amp; Culture — rates vary by service type.</p>
+            <p class="mt-1 text-sm text-text-muted">HSC Society &amp; Culture. Online rates vary by service type; in-person sessions are quoted individually.</p>
           </div>
           <a
             href="https://wa.me/61416419270"
@@ -155,23 +161,23 @@ const englishOptions = [
       <div class="mt-8">
         <div class="mb-5">
           <h2 class="font-heading text-xl font-bold uppercase text-text">Modern History</h2>
-          <p class="mt-1 text-sm text-text-muted">HSC Modern History &amp; Years 7–10 — one rate covers all year levels.</p>
+          <p class="mt-1 text-sm text-text-muted">HSC Modern History and Years 7 to 10. One online rate covers all year levels; in-person sessions are quoted individually.</p>
         </div>
         <div class="rounded-xl border border-border bg-white p-6 shadow-sm">
           <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
             <!-- Prices -->
             <div class="shrink-0 space-y-2">
               <div class="flex items-baseline gap-1.5">
-                <span class="inline-block size-3 shrink-0 rounded-full bg-primary"></span>
-                <span class="text-sm text-text-muted">from</span>
-                <span class="text-4xl font-extrabold text-text">$100</span>
-                <span class="text-sm text-text-muted">/ hr &nbsp;in-person</span>
-              </div>
-              <div class="flex items-baseline gap-1.5">
                 <span class="inline-block size-3 shrink-0 rounded-full bg-accent"></span>
                 <span class="text-4xl font-extrabold text-text">$85</span>
                 <span class="text-sm text-text-muted">/ hr &nbsp;online</span>
               </div>
+              <div class="flex items-baseline gap-1.5">
+                <span class="inline-block size-3 shrink-0 rounded-full bg-primary"></span>
+                <span class="text-lg font-bold text-text">By quote</span>
+                <span class="text-sm text-text-muted">in-person, 90-min minimum</span>
+              </div>
+              <p class="text-xs text-text-muted"><a href="#in-person" class="font-semibold text-primary hover:underline">Why in-person is quoted →</a></p>
             </div>
             <!-- Features -->
             <ul class="flex-1 space-y-2 sm:border-l sm:border-border sm:pl-6">
@@ -196,28 +202,10 @@ const englishOptions = [
       </div>
 
       <!-- Family pricing callout -->
-      <div class="mt-12 flex flex-col items-center justify-between gap-4 rounded-xl border border-accent/20 bg-accent/5 px-6 py-5 sm:flex-row">
-        <div>
-          <p class="font-semibold text-text">Discounts for families and longer sessions</p>
-          <p class="mt-1 text-sm text-text-muted">If you have two or more children in tutoring, you receive a discounted family rate that applies across different year levels and subjects. Booking sessions longer than one hour may also qualify for a discount, whether you have one child or several. Message us on WhatsApp and we will tailor a rate for you.</p>
-        </div>
-        <a
-          href="https://wa.me/61416419270"
-          class="shrink-0 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-fg transition-opacity hover:opacity-90"
-        >
-          Message us on WhatsApp
-          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
+      <DiscountCallout class="mt-12" />
 
       <!-- Booking & cancellation policy -->
-      <div class="mt-8 rounded-xl border border-border bg-surface p-6">
-        <h3 class="font-heading text-base font-bold uppercase text-text">Booking &amp; cancellation policy</h3>
-        <p class="mt-2 text-sm leading-relaxed text-text-muted">Please give at least 3 hours' notice to cancel or reschedule a session. Cancellations made with 3 hours' notice or more are not charged.</p>
-        <p class="mt-2 text-sm leading-relaxed text-text-muted">Sessions cancelled with less than 3 hours' notice, or missed without notice, are charged at the full session rate. This reflects the time reserved for you and, for in-person sessions, the travel to your location.</p>
-      </div>
+      <CancellationPolicy class="mt-8" />
 
     </div>
   </section>
@@ -226,7 +214,7 @@ const englishOptions = [
   <section class="bg-primary py-16">
     <div class="mx-auto max-w-site px-4 sm:px-6 text-center">
       <h2 class="font-heading text-h2 font-bold uppercase text-primary-fg">Request a quote</h2>
-      <p class="mt-3 text-primary-fg/80">Message Boldtutor on WhatsApp for a rate tailored to your year level and subject. No lock-in term deposits, and family pricing is available for households with more than one student.</p>
+      <p class="mt-3 text-primary-fg/80">Message Boldtutor on WhatsApp for a rate tailored to your suburb, subject, year group, and preferred times. In-person sessions are quoted individually with a 90-minute minimum. No lock-in term deposits, and family pricing is available for households with more than one student.</p>
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-8 py-3 text-base font-bold text-primary transition-opacity hover:opacity-90"

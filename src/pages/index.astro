@@ -8,6 +8,8 @@ import Services from '../components/Services.astro';
 import About from '../components/About.astro';
 import StudentResults from '../components/StudentResults.astro';
 import CTA from '../components/CTA.astro';
+import DiscountCallout from '../components/DiscountCallout.astro';
+import InPersonNote from '../components/InPersonNote.astro';
 import { brand } from '../config/brand';
 import { client } from '../data/client';
 import { baseUrl } from '../utils/url';
@@ -73,7 +75,7 @@ import { baseUrl } from '../utils/url';
 
   <TrustBar items={[
     { label: 'From $55', value: 'Online' },
-    { label: 'From $65', value: 'Face to Face' },
+    { label: 'By Quote', value: 'In Person' },
     { label: 'Session Lengths', value: '1hr+' },
     { label: 'Sydney Tutoring' },
   ]} />
@@ -87,7 +89,7 @@ import { baseUrl } from '../utils/url';
         title: 'English',
         description: '',
         points: [
-          'From $55/hr online, from $70 face to face (tiered by year level)',
+          'From $55/hr online (tiered by year level), in-person by quote',
           'HSC English Advanced, Standard & Extension',
           'Essay writing & exam preparation',
           'Primary to Yr 10 English, NAPLAN & selective prep',
@@ -101,7 +103,7 @@ import { baseUrl } from '../utils/url';
         title: 'Society & Culture',
         description: '',
         points: [
-          'From $65/hr online, from $80 in-person (tiered by service)',
+          'From $65/hr online (tiered by service), in-person by quote',
           'Personal Interest Project (PIP) support',
           'HSC exam preparation & essay writing',
           'Social theory & research methodologies',
@@ -115,7 +117,7 @@ import { baseUrl } from '../utils/url';
         title: 'Modern History',
         description: '',
         points: [
-          '$85/hr online, from $100 face to face',
+          '$85/hr online, in-person by quote',
           'HSC essay writing & source analysis',
           'HSC exam preparation',
           'All four HSC syllabus components',
@@ -128,26 +130,15 @@ import { baseUrl } from '../utils/url';
     ]}
   />
 
-  <!-- Family pricing callout -->
-  <section class="py-10">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-      <div class="flex flex-col items-center justify-between gap-4 rounded-xl border border-accent/20 bg-accent/5 px-6 py-5 sm:flex-row">
-        <div>
-          <p class="font-semibold text-text">Discounts for families and longer sessions</p>
-          <p class="mt-1 text-sm text-text-muted">If you have two or more children in tutoring, you receive a discounted family rate that applies across different year levels and subjects. Booking sessions longer than one hour may also qualify for a discount, whether you have one child or several. Message us on WhatsApp and we will tailor a rate for you.</p>
-        </div>
-        <a
-          href="https://wa.me/61416419270"
-          class="shrink-0 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-accent-fg transition-opacity hover:opacity-90"
-        >
-          Message us on WhatsApp
-          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
+  <!-- In-person quoting note -->
+  <section class="pt-8">
+    <div class="mx-auto max-w-site px-4 text-center sm:px-6">
+      <InPersonNote />
     </div>
   </section>
+
+  <!-- Family pricing callout -->
+  <DiscountCallout section />
 
   <About
     topper="Why Boldtutor?"

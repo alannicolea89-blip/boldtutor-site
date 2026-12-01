@@ -1,0 +1,50 @@
+---
+/**
+ * Explains why in-person sessions are quoted individually.
+ * Anchor id="in-person" is the link target used by InPersonBadge.astro.
+ */
+import { pricing } from '../config/pricing';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const { heading, intro, reasonsIntro, reasons, outro } = pricing.inPerson;
+---
+
+<div id="in-person" class={`scroll-mt-24 rounded-xl border border-primary/20 bg-primary/5 p-6 ${className}`}>
+  <div class="flex flex-wrap items-center gap-3">
+    <h3 class="font-heading text-base font-bold uppercase text-text">{heading}</h3>
+    <span class="rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-widest text-primary-fg">
+      {pricing.inPerson.minimum}
+    </span>
+  </div>
+
+  <p class="mt-3 text-sm leading-relaxed text-text-muted">{intro}</p>
+  <p class="mt-3 text-sm leading-relaxed text-text-muted">{reasonsIntro}</p>
+
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+    {reasons.map(({ label, text }) => (
+      <li class="flex items-start gap-3 text-sm leading-relaxed text-text-muted">
+        <svg class="mt-0.5 size-4 shrink-0 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+        <span><strong class="font-semibold text-text">{label}.</strong> {text}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm leading-relaxed text-text-muted">{outro}</p>
+    <a
+      href="https://wa.me/61416419270"
+      class="shrink-0 inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-fg"
+    >
+      Get an in-person quote
+      <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+</div>

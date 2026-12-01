@@ -6,6 +6,8 @@ import Banner from '../../components/Banner.astro';
 import CTA from '../../components/CTA.astro';
 import { baseUrl } from '../../utils/url';
 import { reviewRatingSchema } from '../../utils/reviewSchema';
+import InPersonBadge from '../../components/InPersonBadge.astro';
+import InPersonNote from '../../components/InPersonNote.astro';
 
 const title = 'Primary School English Tutor Sydney — Years 3 to 6';
 const description = 'Private English tutoring for primary school students in Years 3 to 6, Sydney. NAPLAN preparation, selective school test readiness, reading comprehension, creative writing, spelling and grammar. Face-to-face in Sydney and online Australia-wide.';
@@ -147,7 +149,7 @@ const faqs = [
   },
   {
     question: 'How much does primary school English tutoring cost?',
-    answer: 'Face-to-face sessions start from $70 per hour and online sessions from $55 per hour. The first session is a chance for us to assess where your child is, what they need to work on, and what a regular session plan should look like. Family pricing is available for households with more than one child in tutoring.',
+    answer: 'Online sessions start from $55 per hour. In-person sessions at your home in Sydney are quoted individually and booked for a minimum of 90 minutes, because travel to your suburb and the timeslot you need both affect the rate. The first session is a chance for us to assess where your child is, what they need to work on, and what a regular session plan should look like. Family pricing is available for households with more than one child in tutoring.',
   },
   {
     question: 'Can you help if my child is struggling with reading or writing at school?',
@@ -155,7 +157,7 @@ const faqs = [
   },
   {
     question: 'Do you offer discounts for families or longer sessions?',
-    answer: 'Yes. If you have two or more children in tutoring, you receive a discounted family rate that applies across different year levels and subjects, so a primary school child and a high school or HSC sibling both qualify. Booking sessions longer than one hour may also qualify for a discount, whether you have one child or several. Message us on WhatsApp and we will tailor a rate for you.',
+    answer: 'Yes. Households with two or more students receive a discounted rate that applies across different year levels and subjects, so a primary school child and a high school or HSC sibling both qualify. Longer sessions also attract a discount, whether you have one student or several, and this is already built into every in-person quote. Message us on WhatsApp and we will tailor a rate for you.',
   },
 ];
 ---
@@ -212,12 +214,13 @@ const faqs = [
         One-on-one English tutoring for primary school students from Year 3 to Year 6 in Sydney and online. Whether your child needs NAPLAN preparation, selective school test support, help with reading and comprehension, or simply wants to build confidence in their writing, sessions are structured around their specific needs and school requirements.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $70 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>From $55 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
         <span class="text-border">·</span>
         <span>No lock-in</span>
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"

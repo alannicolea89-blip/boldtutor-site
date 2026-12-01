@@ -5,6 +5,8 @@ import Footer from '../../components/Footer.astro';
 import Banner from '../../components/Banner.astro';
 import CTA from '../../components/CTA.astro';
 import { baseUrl } from '../../utils/url';
+import InPersonBadge from '../../components/InPersonBadge.astro';
+import InPersonNote from '../../components/InPersonNote.astro';
 
 const description = 'Private Modern History tutor in Sydney and online. HSC essay writing, source analysis, Core Study, National Study, Peace and Conflict and Change in the Modern World. Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -27,7 +29,7 @@ const faqs = [
   },
   {
     q: 'How much does Modern History tutoring cost at Boldtutor?',
-    a: 'Modern History tutoring with Boldtutor starts from $100 per hour for face-to-face sessions in Sydney and $85 per hour for online sessions. There are no lock-in term deposits, so you pay only for the sessions you book.',
+    a: 'Online Modern History tutoring is $85 per hour. In-person sessions in Sydney are quoted individually and booked for a minimum of 90 minutes, because the rate depends on travel to your suburb, the year group, and the timeslot you need. Message Boldtutor on WhatsApp for a fixed in-person quote. There are no lock-in term deposits, so you pay only for the sessions you book.',
   },
   {
     q: 'Do you offer online Modern History tutoring?',
@@ -62,10 +64,11 @@ const faqs = [
         The Modern History HSC syllabus demands strong essay writing, careful source analysis, and a clear understanding of four distinct components. As your private tutor, I provide the resources and one-on-one guidance you need to approach each section with confidence.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $100 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>$85 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"

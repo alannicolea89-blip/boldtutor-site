@@ -1,0 +1,18 @@
+---
+/** One-line explanation of in-person quoting, for use under a price strip. */
+import { pricing } from '../config/pricing';
+import { baseUrl } from '../utils/url';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<p class={`mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-text-muted ${className}`}>
+  {pricing.inPerson.shortNote}{' '}
+  <a href={`${baseUrl('/prices')}#in-person`} class="font-semibold text-primary hover:underline">
+    How in-person quotes work →
+  </a>
+</p>

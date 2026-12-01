@@ -7,6 +7,8 @@ import CTA from '../../components/CTA.astro';
 import { googleReviews } from '../../data/googleReviews';
 import { reviewRatingSchema } from '../../utils/reviewSchema';
 import { baseUrl } from '../../utils/url';
+import InPersonBadge from '../../components/InPersonBadge.astro';
+import InPersonNote from '../../components/InPersonNote.astro';
 
 const description = 'Private HSC English Extension 1 and Extension 2 tutor in Sydney and online. Literary Worlds, elective study, Major Work support and creative composition coaching. One-on-one sessions in Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -94,10 +96,11 @@ const whatICover = [
         I provide one-on-one tutoring for both Extension 1 and Extension 2, including Literary Worlds common module preparation, elective essay coaching, Major Work manuscript feedback, Reflection Statement development, and Reflective Journal guidance.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $90 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>From $75 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"

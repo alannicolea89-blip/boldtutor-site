@@ -7,9 +7,11 @@ import CTA from '../components/CTA.astro';
 import MapFacade from '../components/MapFacade.astro';
 import { googleReviews } from '../data/googleReviews';
 import { baseUrl } from '../utils/url';
+import InPersonBadge from '../components/InPersonBadge.astro';
+import InPersonNote from '../components/InPersonNote.astro';
 
 const title = 'HSC English Tutor in Mortdale';
-const description = 'Private HSC English tutor in Mortdale and the St George area. Face-to-face sessions Tuesday to Thursday in Mortdale, Hurstville, Kogarah, Penshurst, Oatley and surrounding suburbs. English Advanced, Standard, Extension, Society and Culture, Modern History.';
+const description = 'Private HSC English tutor in Mortdale and the St George area. Face-to-face sessions Tuesday and Wednesday in Mortdale, Hurstville, Kogarah, Penshurst, Oatley and surrounding suburbs. English Advanced, Standard, Extension, Society and Culture, Modern History.';
 
 const schools = [
   { name: 'Marist Catholic College Kogarah', suburb: 'Kogarah' },
@@ -40,7 +42,7 @@ const subjects = [
 const faqs = [
   {
     question: 'Do you offer in-home HSC tutoring in Mortdale?',
-    answer: 'Yes. I travel to students\' homes and preferred locations across Mortdale and the wider St George area on Tuesday, Wednesday, and Thursday. I can come to your home, a local library, or another location that suits you.',
+    answer: 'Yes. I travel to students\' homes and preferred locations across Mortdale and the wider St George area on Tuesday and Wednesday. I can come to your home, a local library, or another location that suits you.',
   },
   {
     question: 'Which schools in the St George and Sutherland area do you support?',
@@ -100,19 +102,20 @@ const faqs = [
   <!-- Intro -->
   <section class="py-section">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-      <span class="text-topper font-bold uppercase tracking-widest text-accent">Face-to-face · Tues–Thurs</span>
+      <span class="text-topper font-bold uppercase tracking-widest text-accent">Face-to-face · Tues &amp; Wed</span>
       <h1 class="mt-2 font-heading text-h2 font-bold uppercase text-text">HSC English Tutor in Mortdale</h1>
       <p class="mt-4 text-text-muted leading-relaxed">
-        Mortdale sits at the centre of the St George area, one of Sydney's most academically active corridors. The schools here — both Catholic systemic and selective — produce large cohorts of HSC students every year, and competition for results is intense. Face-to-face tutoring sessions are available in Mortdale and surrounding suburbs on Tuesday, Wednesday, and Thursday.
+        Mortdale sits at the centre of the St George area, one of Sydney's most academically active corridors. The schools here — both Catholic systemic and selective — produce large cohorts of HSC students every year, and competition for results is intense. Face-to-face tutoring sessions are available in Mortdale and surrounding suburbs on Tuesday and Wednesday.
       </p>
       <p class="mt-3 text-text-muted leading-relaxed">
         I travel to your home or a convenient local location — a library, community centre, or café that suits you. Sessions are available for all HSC English courses, Society and Culture (including PIP support), Modern History, high school English from Years 7 to 11, and NAPLAN. Online tutoring via Zoom is also available on all days of the week.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $70 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>From $55 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
@@ -151,7 +154,7 @@ const faqs = [
         <div>
           <span class="text-topper font-bold uppercase tracking-widest text-accent">Coverage</span>
           <h2 class="mt-1 font-heading text-h2 font-bold uppercase text-text">Areas covered</h2>
-          <p class="mt-3 mb-5 text-sm leading-relaxed text-text-muted">Face-to-face sessions available across the following suburbs on Tuesday, Wednesday, and Thursday:</p>
+          <p class="mt-3 mb-5 text-sm leading-relaxed text-text-muted">Face-to-face sessions available across the following suburbs on Tuesday and Wednesday:</p>
           <div class="flex flex-wrap gap-2">
             {coverageSuburbs.map((suburb) => (
               <span class="rounded-full border border-border bg-white px-3 py-1 text-sm text-text shadow-sm">{suburb}</span>
@@ -306,7 +309,7 @@ const faqs = [
 
   <CTA
     title="Book your Mortdale tutoring session"
-    description="Face-to-face in Mortdale and the St George area on Tuesday, Wednesday, and Thursday. Online available every day."
+    description="Face-to-face in Mortdale and the St George area on Tuesday and Wednesday. Online available every day."
     buttonText="Request a Quote"
     buttonHref="https://wa.me/61416419270"
   />

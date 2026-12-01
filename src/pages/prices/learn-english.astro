@@ -4,6 +4,10 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Banner from '../../components/Banner.astro';
 import CTA from '../../components/CTA.astro';
+import InPersonQuote from '../../components/InPersonQuote.astro';
+import InPersonBadge from '../../components/InPersonBadge.astro';
+import DiscountCallout from '../../components/DiscountCallout.astro';
+import CancellationPolicy from '../../components/CancellationPolicy.astro';
 
 const description = 'Learn English online or face-to-face in Sydney with a private English tutor. English language tutoring for second language students in Glebe, Liverpool, Mortdale, and Western Sydney. All levels welcome.';
 
@@ -64,9 +68,9 @@ const advantages = [
       </p>
 
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $90 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>$75 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
 
       <a
@@ -125,6 +129,15 @@ const advantages = [
     </div>
   </section>
 
+
+  <!-- Pricing notes -->
+  <section class="py-10 bg-surface">
+    <div class="mx-auto max-w-site space-y-6 px-4 sm:px-6">
+      <InPersonQuote />
+      <DiscountCallout />
+      <CancellationPolicy />
+    </div>
+  </section>
   <CTA
     title="Book your Learn English session today"
     description="Ready to improve your English? Message Boldtutor on WhatsApp to book your first session."

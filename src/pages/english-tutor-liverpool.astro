@@ -7,6 +7,8 @@ import CTA from '../components/CTA.astro';
 import MapFacade from '../components/MapFacade.astro';
 import { googleReviews } from '../data/googleReviews';
 import { baseUrl } from '../utils/url';
+import InPersonBadge from '../components/InPersonBadge.astro';
+import InPersonNote from '../components/InPersonNote.astro';
 
 const title = 'HSC English Tutor in Liverpool';
 const description = 'Private HSC English tutor in Liverpool and South West Sydney. Face-to-face sessions Monday, Friday, Saturday and Sunday. Serving Liverpool, Casula, Edmondson Park, Hoxton Park, Cabramatta and the Macarthur area. English Advanced, Standard, Extension, Society and Culture, Modern History.';
@@ -113,10 +115,11 @@ const faqs = [
         Sessions cover HSC English Advanced, Standard, and Extension, Society and Culture including PIP, Modern History, high school English for Years 7 to 11, and NAPLAN. Online tutoring via Zoom is also available on all days of the week.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
-        <span>From $70 / hr face-to-face</span>
-        <span class="text-border">·</span>
         <span>From $55 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
       </div>
+      <InPersonNote />
       <a
         href="https://wa.me/61416419270"
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
