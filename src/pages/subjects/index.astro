@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import Banner from '../../components/Banner.astro';
 import Services from '../../components/Services.astro';
 import CTA from '../../components/CTA.astro';
+import { subjectTiles } from '../../config/images';
 import { baseUrl } from '../../utils/url';
 
 const subjects = [
@@ -21,7 +22,7 @@ const subjects = [
       'English Extension',
     ],
     icon: 'book',
-    backgroundImage: baseUrl('/english-subject-tile.jpg'),
+    backgroundImage: subjectTiles.english,
     href: baseUrl('/english-services'),
   },
   {
@@ -37,7 +38,7 @@ const subjects = [
       'Depth Studies',
     ],
     icon: 'society',
-    backgroundImage: baseUrl('/society-subject-tile.jpg'),
+    backgroundImage: subjectTiles.society,
     href: baseUrl('/subjects/society-and-culture'),
   },
   {
@@ -52,7 +53,7 @@ const subjects = [
       'History yr 7-10',
     ],
     icon: 'history',
-    backgroundImage: baseUrl('/history-subject-tile.jpg'),
+    backgroundImage: subjectTiles.history,
     href: baseUrl('/subjects/modern-history'),
   },
 ] satisfies Array<{

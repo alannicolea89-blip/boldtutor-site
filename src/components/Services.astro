@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 type IconKey = 'book' | 'graduation' | 'history' | 'society' | 'default';
 
 interface ServiceItem {
@@ -7,7 +10,8 @@ interface ServiceItem {
   points?: string[];
   icon?: IconKey;
   backgroundIcon?: IconKey;
-  backgroundImage?: string;
+  /** Decorative thumbnail. Pass an imported asset so Astro emits a right-sized WebP. */
+  backgroundImage?: ImageMetadata | string;
   href?: string;
 }
 
@@ -68,13 +72,30 @@ const {
               <>
                 <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-background via-background/92 to-background/65" aria-hidden="true" />
                 <div class="pointer-events-none absolute right-5 top-5 overflow-hidden rounded-2xl border border-primary/10 bg-surface/70 shadow-sm backdrop-blur-[1px]" aria-hidden="true">
-                  <img
-                    src={service.backgroundImage}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    class="h-36 w-28 object-cover sepia grayscale contrast-125 opacity-[0.28] transition-opacity group-hover:opacity-[0.38]"
-                  />
+                  {typeof service.backgroundImage === 'string' ? (
+                    <img
+                      src={service.backgroundImage}
+                      alt=""
+                      width="112"
+                      height="144"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-36 w-28 object-cover sepia grayscale contrast-125 opacity-[0.28] transition-opacity group-hover:opacity-[0.38]"
+                    />
+                  ) : (
+                    <Image
+                      src={service.backgroundImage}
+                      alt=""
+                      width={112}
+                      height={144}
+                      densities={[1, 2]}
+                      format="webp"
+                      quality={70}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-36 w-28 object-cover sepia grayscale contrast-125 opacity-[0.28] transition-opacity group-hover:opacity-[0.38]"
+                    />
+                  )}
                   <div class="absolute inset-0 bg-linear-to-t from-background/55 via-transparent to-background/15" />
                 </div>
               </>

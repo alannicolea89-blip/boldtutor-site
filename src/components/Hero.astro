@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { brand } from '../config/brand';
 import { client } from '../data/client';
-import { heroImage as localHeroImage } from '../config/images';
+import { heroImage as localHeroImage, heroRenderOptions } from '../config/images';
 
 // Fallback Unsplash URL used until a local image is added to
 // src/assets/images/hero/ and registered in src/config/images.ts
@@ -109,10 +109,13 @@ const usePlainImage = typeof imageSrc === 'string';
         <Image
           src={imageSrc}
           alt={imageAlt}
-          width={800}
-          height={600}
+          widths={[...heroRenderOptions.widths]}
+          sizes={heroRenderOptions.sizes}
+          format={heroRenderOptions.format}
+          quality={heroRenderOptions.quality}
           loading="eager"
           decoding="async"
+          fetchpriority="high"
           class="size-full object-cover"
         />
       )}

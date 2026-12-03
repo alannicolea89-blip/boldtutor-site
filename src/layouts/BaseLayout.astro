@@ -19,6 +19,11 @@ interface Props {
   image?: string;
   schema?: Record<string, unknown>;
   preloadImage?: string;
+  /** srcset for the preloaded image, so the browser preloads the variant it will actually render. */
+  preloadImageSrcset?: string;
+  preloadImageSizes?: string;
+  /** MIME type of the preloaded variant, so browsers that cannot decode it skip the preload. */
+  preloadImageType?: string;
 }
 
 const {
@@ -27,6 +32,9 @@ const {
   image = '/og-image.png',
   schema,
   preloadImage,
+  preloadImageSrcset,
+  preloadImageSizes,
+  preloadImageType,
 } = Astro.props;
 
 const pageTitle = title === brand.name ? title : `${title} — ${brand.name}`;
@@ -63,18 +71,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? brand.url);
 
     <!-- LCP image preload -->
     {preloadImage && (
-      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage}
+        imagesrcset={preloadImageSrcset}
+        imagesizes={preloadImageSizes}
+        type={preloadImageType}
+        fetchpriority="high"
+      />
     )}
 
-    <!-- Pre-warm third-party origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <!-- Pre-warm third-party origins.
+         Fonts are self-hosted (/_astro/fonts), so Google Fonts needs no preconnect. -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://www.instagram.com" />
 
-    <!-- Fonts -->
+    <!-- Fonts.
+         Only the display face is preloaded: it sets the look of the headings.
+         The body face (48 KB) is left to normal priority so it does not compete
+         with the LCP image on mobile connections. Astro emits a metric-matched
+         Arial fallback for both, so the swap shifts no layout. -->
     <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-body"    preload />
+    <Font cssVariable="--font-body" />
 
     <!-- JSON-LD Structured Data -->
     {schema && (
@@ -91,13 +110,47 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? brand.url);
       })();
     </script>
 
-    <!-- Google Analytics -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-QLX36KCHN4"></script>
+    <!-- Google Analytics.
+         gtag.js is ~90 KB and competes with the hero image and CSS for bandwidth,
+         so the tag is queued immediately but the script is only fetched once the
+         page is idle, or sooner if the visitor interacts. Hits recorded before
+         the script arrives sit in dataLayer and are sent when it loads. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-QLX36KCHN4');
+
+      (function () {
+        var loaded = false;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        var listenerOpts = { once: true, passive: true, capture: true };
+
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          events.forEach(function (type) {
+            window.removeEventListener(type, loadGtag, listenerOpts);
+          });
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QLX36KCHN4';
+          document.head.appendChild(s);
+        }
+
+        events.forEach(function (type) {
+          window.addEventListener(type, loadGtag, listenerOpts);
+        });
+        function whenIdle() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadGtag, { timeout: 4000 });
+          } else {
+            setTimeout(loadGtag, 2500);
+          }
+        }
+        if (document.readyState === 'complete') whenIdle();
+        else window.addEventListener('load', whenIdle, { once: true });
+      })();
     </script>
     <!-- Scroll to top on client-side navigation (View Transitions) -->
     <script>

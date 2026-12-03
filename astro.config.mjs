@@ -57,6 +57,13 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
 
+  build: {
+    // The site ships one ~11 KB (compressed) stylesheet. Inlining it removes the
+    // only render-blocking request from the critical path; every page then paints
+    // from the HTML alone.
+    inlineStylesheets: 'always',
+  },
+
   vite: {
     plugins: [tailwindcss()],
     build: {

@@ -37,8 +37,23 @@ import type { ImageMetadata } from 'astro';
 //   2. Uncomment and update the line below
 //   3. Replace the heroImage export at the bottom of this section
 //
-// import heroImage from '../assets/images/hero/hero.jpg';
-export const heroImage: ImageMetadata | undefined = undefined;
+import heroImageFile from '../assets/images/hero/shakespeare-hero.jpg';
+export const heroImage: ImageMetadata = heroImageFile;
+
+/**
+ * Render options for the hero image. The homepage preloads the hero with
+ * <link rel="preload" imagesrcset> and the Hero component renders it, so both
+ * must ask Astro for the exact same variants — otherwise the browser fetches
+ * the image twice. Import this in both places rather than repeating the values.
+ */
+export const heroRenderOptions = {
+  widths: [400, 600, 800],
+  sizes: '(min-width: 1024px) 600px, 100vw',
+  /** WebP only: at matched quality AVIF saved ~11 KB here, not enough to justify
+   *  a two-format <picture> whose preload could mis-match and fetch twice. */
+  format: 'webp',
+  quality: 72,
+} as const;
 
 // ── About ─────────────────────────────────────────────────────────────────────
 // Recommended: portrait or square image of your team/job site, at least 900 × 700 px
@@ -50,6 +65,29 @@ export const heroImage: ImageMetadata | undefined = undefined;
 //
 // import aboutImage from '../assets/images/about/team.jpg';
 export const aboutImage: ImageMetadata | undefined = undefined;
+
+// ── Brand ─────────────────────────────────────────────────────────────────────
+// Header logo. Kept here (not in public/) so Astro emits hashed, right-sized
+// WebP variants that the immutable /_astro/* cache header can cover.
+import logoFile from '../assets/images/brand/boldtutor-logo.jpeg';
+export const logoImage: ImageMetadata = logoFile;
+
+// Portrait on the About page.
+import portraitFile from '../assets/images/about/alan-nicolea.jpg';
+export const portraitImage: ImageMetadata = portraitFile;
+
+// ── Subject tiles ─────────────────────────────────────────────────────────────
+// Used as the small decorative thumbnail on subject cards, and as the section
+// image in the homepage About block.
+import englishTileFile from '../assets/images/tiles/english-subject-tile.jpg';
+import societyTileFile from '../assets/images/tiles/society-subject-tile.jpg';
+import historyTileFile from '../assets/images/tiles/history-subject-tile.jpg';
+
+export const subjectTiles = {
+  english: englishTileFile,
+  society: societyTileFile,
+  history: historyTileFile,
+} satisfies Record<string, ImageMetadata>;
 
 // ── Gallery — auto-discovered ─────────────────────────────────────────────────
 // Drop any number of image files into src/assets/images/gallery/ and they will

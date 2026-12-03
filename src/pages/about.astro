@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
 import CTA from '../components/CTA.astro';
 import SubjectsGrid from '../components/SubjectsGrid.astro';
+import { Image } from 'astro:assets';
+import { portraitImage } from '../config/images';
 import { client } from '../data/client';
 import { baseUrl } from '../utils/url';
 ---
@@ -22,13 +24,17 @@ import { baseUrl } from '../utils/url';
         <!-- Photo -->
         <div class="shrink-0">
           <div class="overflow-hidden rounded-2xl border border-border shadow-md">
-            <img
-              src={baseUrl('/alan-nicolea.jpg')}
+            <Image
+              src={portraitImage}
               alt="Alan Nicolea — private HSC tutor in Sydney"
-              width="320"
-              height="400"
+              width={320}
+              height={400}
+              densities={[1, 2]}
+              format="webp"
+              quality={74}
               class="block h-auto w-72 object-cover lg:w-80"
               loading="eager"
+              decoding="async"
               fetchpriority="high"
             />
           </div>

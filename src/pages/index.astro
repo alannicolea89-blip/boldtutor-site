@@ -10,15 +10,32 @@ import StudentResults from '../components/StudentResults.astro';
 import CTA from '../components/CTA.astro';
 import DiscountCallout from '../components/DiscountCallout.astro';
 import InPersonNote from '../components/InPersonNote.astro';
+import { getImage } from 'astro:assets';
 import { brand } from '../config/brand';
 import { client } from '../data/client';
+import { heroImage, heroRenderOptions, subjectTiles } from '../config/images';
 import { baseUrl } from '../utils/url';
+
+// Preload exactly the hero variants the Hero component renders, so the browser
+// starts the LCP image before it has parsed the markup (and fetches it once).
+// The preload carries the variant's type so a browser that cannot decode it
+// skips the preload rather than fetching an image it will not use.
+const heroPreload = await getImage({
+  src: heroImage,
+  widths: [...heroRenderOptions.widths],
+  sizes: heroRenderOptions.sizes,
+  format: heroRenderOptions.format,
+  quality: heroRenderOptions.quality,
+});
 ---
 
 <BaseLayout
   title="HSC English Tutor Sydney"
   description="One-on-one HSC English tutor in Sydney. English Advanced, Standard and Extension tutoring in Glebe, Liverpool, Mortdale and Western Sydney. No lock-in commitments."
-  preloadImage={baseUrl('/shakespeare-hero.webp')}
+  preloadImage={heroPreload.src}
+  preloadImageSrcset={heroPreload.srcSet.attribute}
+  preloadImageSizes={heroRenderOptions.sizes}
+  preloadImageType="image/webp"
   schema={{
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'EducationalOrganization'],
@@ -69,7 +86,7 @@ import { baseUrl } from '../utils/url';
     ctaHref="https://wa.me/61416419270"
     secondaryLabel="View Subjects"
     secondaryHref={baseUrl('/subjects')}
-    imageSrc={baseUrl('/shakespeare-hero.jpg')}
+    imageSrc={heroImage}
     imageAlt="English literature books and study materials for HSC tutoring"
   />
 
@@ -96,7 +113,7 @@ import { baseUrl } from '../utils/url';
           'Learn English (bilingual tutor, Spanish)',
         ],
         icon: 'book',
-        backgroundImage: baseUrl('/english-subject-tile.jpg'),
+        backgroundImage: subjectTiles.english,
         href: baseUrl('/english-services'),
       },
       {
@@ -110,7 +127,7 @@ import { baseUrl } from '../utils/url';
           'Depth studies & Yr 11 assignments',
         ],
         icon: 'society',
-        backgroundImage: baseUrl('/society-subject-tile.jpg'),
+        backgroundImage: subjectTiles.society,
         href: baseUrl('/subjects/society-and-culture'),
       },
       {
@@ -124,7 +141,7 @@ import { baseUrl } from '../utils/url';
           'History for Years 7 to 10',
         ],
         icon: 'history',
-        backgroundImage: baseUrl('/history-subject-tile.jpg'),
+        backgroundImage: subjectTiles.history,
         href: baseUrl('/subjects/modern-history'),
       },
     ]}
@@ -155,7 +172,7 @@ import { baseUrl } from '../utils/url';
     ]}
     ctaLabel="Read About Boldtutor"
     ctaHref={baseUrl('/about')}
-    imageSrc={baseUrl('/society-subject-tile.jpg')}
+    imageSrc={subjectTiles.society}
     imageAlt="Study materials for senior school tutoring and exam preparation"
   />
 

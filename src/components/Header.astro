@@ -2,6 +2,8 @@
 import { brand } from '../config/brand';
 import { client } from '../data/client';
 import { baseUrl } from '../utils/url';
+import { Image } from 'astro:assets';
+import { logoImage } from '../config/images';
 
 type Child = { label: string; href: string };
 type NavItem =
@@ -50,9 +52,14 @@ const isGroupActive = (item: NavItem) =>
       class="inline-flex items-center transition-opacity hover:opacity-80"
       aria-label={`${brand.name} home`}
     >
-      <img
-        src={baseUrl('/images/newlog.jpeg')}
+      <Image
+        src={logoImage}
         alt={`${brand.name} logo`}
+        width={117}
+        height={64}
+        densities={[1, 2]}
+        format="webp"
+        quality={80}
         class="h-14 w-auto sm:h-16"
         loading="eager"
         decoding="async"
