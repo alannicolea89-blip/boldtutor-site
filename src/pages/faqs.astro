@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
 import CTA from '../components/CTA.astro';
 import { baseUrl } from '../utils/url';
+import { whatsappUrl } from '../utils/contact';
 
 const faqs = [
   {
@@ -61,7 +62,7 @@ const faqs = [
     title="Still have questions?"
     description="Ask about subjects, locations, and session options on WhatsApp."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <Footer slot="footer" />

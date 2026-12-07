@@ -1,5 +1,6 @@
 ---
 import { client } from '../data/client';
+import { smsUrl, telUrl, whatsappUrl } from '../utils/contact';
 
 interface Props {
   title?: string;
@@ -12,7 +13,7 @@ const {
   title = 'Ready to Get Started?',
   description = 'Ready to book? Message Boldtutor on WhatsApp and lock in your session.',
   buttonText = 'Request a Quote',
-  buttonHref = 'https://wa.me/61416419270',
+  buttonHref = whatsappUrl(),
 } = Astro.props;
 ---
 
@@ -33,7 +34,7 @@ const {
         {buttonText}
       </a>
       <a
-        href={`tel:${client.phoneForTel}`}
+        href={telUrl()}
         class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border-2 border-primary-fg/30 px-8 py-3 text-base font-bold text-primary-fg transition-colors hover:border-primary-fg hover:bg-primary-fg/10"
       >
         <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -42,5 +43,11 @@ const {
         Call {client.phoneFormatted}
       </a>
     </div>
+
+    <p class="mt-4 text-sm text-primary-fg/70">
+      <a href={smsUrl()} class="font-semibold underline decoration-primary-fg/40 underline-offset-4 transition-opacity hover:opacity-80">
+        Prefer to text? Send an SMS to {client.phoneFormatted}
+      </a>
+    </p>
   </div>
 </section>

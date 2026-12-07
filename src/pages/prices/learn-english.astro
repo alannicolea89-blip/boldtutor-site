@@ -8,6 +8,7 @@ import InPersonQuote from '../../components/InPersonQuote.astro';
 import InPersonBadge from '../../components/InPersonBadge.astro';
 import DiscountCallout from '../../components/DiscountCallout.astro';
 import CancellationPolicy from '../../components/CancellationPolicy.astro';
+import { whatsappUrl } from '../../utils/contact';
 
 const description = 'Learn English online or face-to-face in Sydney with a private English tutor. English language tutoring for second language students in Glebe, Liverpool, Mortdale, and Western Sydney. All levels welcome.';
 
@@ -74,7 +75,7 @@ const advantages = [
       </div>
 
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('Learn English lessons')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -142,7 +143,7 @@ const advantages = [
     title="Book your Learn English session today"
     description="Ready to improve your English? Message Boldtutor on WhatsApp to book your first session."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('Learn English lessons')}
   />
 
   <Footer slot="footer" />

@@ -9,6 +9,7 @@ import { Image } from 'astro:assets';
 import { portraitImage } from '../config/images';
 import { client } from '../data/client';
 import { baseUrl } from '../utils/url';
+import { whatsappUrl } from '../utils/contact';
 ---
 
 <BaseLayout title="About Me — Alan Nicolea, Private HSC Tutor Sydney" description="Meet Alan Nicolea, private HSC English tutor and humanities tutor in Sydney since 2016. 5.0-star average Google rating. One-on-one sessions in Glebe, Liverpool, Mortdale and Western Sydney. Online tutoring Australia-wide.">
@@ -288,7 +289,7 @@ import { baseUrl } from '../utils/url';
     title="Book me as your private tutor today"
     description="Ready to start? Message Boldtutor on WhatsApp and book your session."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <Footer slot="footer" />

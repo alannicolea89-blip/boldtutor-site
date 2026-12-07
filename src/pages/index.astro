@@ -15,6 +15,7 @@ import { brand } from '../config/brand';
 import { client } from '../data/client';
 import { heroImage, heroRenderOptions, subjectTiles } from '../config/images';
 import { baseUrl } from '../utils/url';
+import { whatsappUrl } from '../utils/contact';
 
 // Preload exactly the hero variants the Hero component renders, so the browser
 // starts the LCP image before it has parsed the markup (and fetches it once).
@@ -31,7 +32,7 @@ const heroPreload = await getImage({
 
 <BaseLayout
   title="HSC English Tutor Sydney"
-  description="One-on-one HSC English tutor in Sydney. English Advanced, Standard and Extension tutoring in Glebe, Liverpool, Mortdale and Western Sydney. No lock-in commitments."
+  description="One-on-one HSC English tutor in Sydney. English Advanced, Standard and Extension tutoring in the Sydney CBD, Mortdale, Liverpool and Western Sydney. No lock-in commitments."
   preloadImage={heroPreload.src}
   preloadImageSrcset={heroPreload.srcSet.attribute}
   preloadImageSizes={heroRenderOptions.sizes}
@@ -53,9 +54,11 @@ const heroPreload = await getImage({
     url: client.domain,
     areaServed: [
       { '@type': 'City', name: 'Sydney' },
+      { '@type': 'City', name: 'Chippendale' },
       { '@type': 'City', name: 'Glebe' },
-      { '@type': 'City', name: 'Liverpool' },
       { '@type': 'City', name: 'Mortdale' },
+      { '@type': 'City', name: 'Liverpool' },
+      { '@type': 'City', name: 'Western Sydney' },
     ],
     aggregateRating: {
       '@type': 'AggregateRating',
@@ -79,11 +82,11 @@ const heroPreload = await getImage({
   <Header slot="header" />
 
   <Hero
-    topper="Private English Tutor — Sydney, Glebe, Liverpool & Western Sydney"
+    topper="Private English Tutor · Sydney CBD, Mortdale, Liverpool & Western Sydney"
     heading="Ace HSC study with Boldtutor"
-    description="Private English tutoring and HSC tutor support in Sydney. Online English tutor available nationwide. Face-to-face sessions in Glebe, Liverpool, Mortdale, and Western Sydney."
+    description="Private English tutoring and HSC tutor support in Sydney. Online English tutor available nationwide. Face-to-face sessions in the Sydney CBD, Mortdale, Liverpool, and Western Sydney."
     ctaLabel="Request a Quote"
-    ctaHref="https://wa.me/61416419270"
+    ctaHref={whatsappUrl('tutoring with Boldtutor')}
     secondaryLabel="View Subjects"
     secondaryHref={baseUrl('/subjects')}
     imageSrc={heroImage}
@@ -162,7 +165,7 @@ const heroPreload = await getImage({
     heading="Private tutor support that reduces stress and builds confidence"
     body={[
       'Firstly, high school work and the year 12 HSC course may result in increased stress levels for high school students according to a 2019 study from Macquarie University.',
-      'With this in mind, an effective approach to deal with this stress is to consider hiring me as your private English tutor or HSC tutor from Boldtutor. I offer exclusive HSC English resources, English tutoring, and dedicated guidance across Sydney — including Glebe, Liverpool, Mortdale, and Western Sydney — as well as online tutoring Australia-wide.',
+      'With this in mind, an effective approach to deal with this stress is to consider hiring me as your private English tutor or HSC tutor from Boldtutor. I offer exclusive HSC English resources, English tutoring, and dedicated guidance across Sydney, including the CBD, Mortdale, Liverpool, and Western Sydney, as well as online tutoring Australia-wide.',
     ]}
     benefits={[
       'Private tutor sessions starting from 1 hour',
@@ -178,14 +181,14 @@ const heroPreload = await getImage({
 
   <StudentResults
     ctaLabel="Request a Quote"
-    ctaHref="https://wa.me/61416419270"
+    ctaHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <CTA
     title="Book your session today"
     description="Ready to start? Message Boldtutor on WhatsApp and book your first session today."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <Footer slot="footer" />

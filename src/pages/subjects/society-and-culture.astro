@@ -8,6 +8,7 @@ import { baseUrl } from '../../utils/url';
 import { reviewRatingSchema } from '../../utils/reviewSchema';
 import InPersonBadge from '../../components/InPersonBadge.astro';
 import InPersonNote from '../../components/InPersonNote.astro';
+import { whatsappUrl } from '../../utils/contact';
 
 const description = 'Private Society and Culture tutor in Sydney and online. Expert PIP tutor, Social Theory, Research Methodologies and HSC exam prep. Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -105,7 +106,7 @@ const socReviews = [
       </div>
       <InPersonNote />
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('Society and Culture tutoring')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -411,7 +412,7 @@ const socReviews = [
     title="Book your session today"
     description="Need help with Society and Culture or your PIP? Book on WhatsApp."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('Society and Culture tutoring')}
   />
 
   <Footer slot="footer" />

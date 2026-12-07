@@ -4,6 +4,7 @@ import { client } from '../data/client';
 import { baseUrl } from '../utils/url';
 import { Image } from 'astro:assets';
 import { logoImage } from '../config/images';
+import { smsUrl, telUrl, whatsappUrl } from '../utils/contact';
 
 type Child = { label: string; href: string };
 type NavItem =
@@ -161,7 +162,7 @@ const isGroupActive = (item: NavItem) =>
         {client.phoneFormatted}
       </a>
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('tutoring with Boldtutor')}
         class="inline-flex min-h-[44px] items-center rounded-md bg-accent px-5 py-2.5 text-sm font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         Request a Quote
@@ -268,7 +269,7 @@ const isGroupActive = (item: NavItem) =>
 
     <div class="mt-4 flex flex-col gap-3 border-t border-border pt-4">
       <a
-        href={`tel:${client.phoneForTel}`}
+        href={telUrl()}
         class="flex items-center gap-2 px-3 py-2 text-base font-semibold text-text"
       >
         <svg class="size-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -277,7 +278,16 @@ const isGroupActive = (item: NavItem) =>
         {client.phoneFormatted}
       </a>
       <a
-        href="https://wa.me/61416419270"
+        href={smsUrl()}
+        class="flex items-center gap-2 px-3 py-2 text-base font-semibold text-text"
+      >
+        <svg class="size-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        Text {client.phoneFormatted}
+      </a>
+      <a
+        href={whatsappUrl('tutoring with Boldtutor')}
         class="flex min-h-[44px] items-center justify-center rounded-md bg-accent px-5 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"
       >
         Request a Quote

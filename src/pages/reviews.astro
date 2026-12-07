@@ -6,6 +6,7 @@ import Banner from '../components/Banner.astro';
 import Gallery from '../components/Gallery.astro';
 import CTA from '../components/CTA.astro';
 import { baseUrl } from '../utils/url';
+import { whatsappUrl } from '../utils/contact';
 ---
 
 <BaseLayout title="Student Results" description="Real results from Boldtutor students — HSC English, Society and Culture, Modern History and more. See what private tutoring in Sydney achieves.">
@@ -27,14 +28,14 @@ import { baseUrl } from '../utils/url';
     heading="Snapshots of success"
     description="Examples and outcomes from Boldtutor students across English, university, Society & Culture, and Modern History."
     ctaLabel="Request a Quote"
-    ctaHref="https://wa.me/61416419270"
+    ctaHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <CTA
     title="Book your session today"
     description="Need help with assessments, essay writing, or exam preparation? Book on WhatsApp."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <Footer slot="footer" />

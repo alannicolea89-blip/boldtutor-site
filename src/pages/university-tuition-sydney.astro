@@ -6,6 +6,7 @@ import Banner from '../components/Banner.astro';
 import CTA from '../components/CTA.astro';
 import InPersonBadge from '../components/InPersonBadge.astro';
 import InPersonNote from '../components/InPersonNote.astro';
+import { whatsappUrl } from '../utils/contact';
 
 const description = 'Private university tutoring in Sydney and online. Essay writing, Bachelor of Arts, Bachelor of Education, philosophy, politics, sociology and more — with Boldtutor.';
 ---
@@ -30,7 +31,7 @@ const description = 'Private university tutoring in Sydney and online. Essay wri
       </div>
       <InPersonNote />
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('university tutoring')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -201,7 +202,7 @@ const description = 'Private university tutoring in Sydney and online. Essay wri
     title="Book your university tutoring session"
     description="Need help with your course? Message Boldtutor on WhatsApp to get started."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('university tutoring')}
   />
 
   <Footer slot="footer" />

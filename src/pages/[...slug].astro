@@ -8,6 +8,7 @@ import LegacyContent from '../components/LegacyContent.astro';
 import { exactRouteEntries } from '../data/legacyContent';
 import { plainLegacyText } from '../utils/legacyContent';
 import { baseUrl } from '../utils/url';
+import { whatsappUrl } from '../utils/contact';
 
 export function getStaticPaths() {
   return exactRouteEntries.map((entry) => ({
@@ -35,7 +36,7 @@ const description = plainLegacyText(entry.description || entry.content).slice(0,
     title="Book your session today"
     description="Need help with this subject or offer? Message Boldtutor on WhatsApp to book."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <Footer slot="footer" />

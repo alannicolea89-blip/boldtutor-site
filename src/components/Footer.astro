@@ -1,6 +1,7 @@
 ---
 import { brand } from '../config/brand';
 import { client } from '../data/client';
+import { smsUrl, telUrl } from '../utils/contact';
 import { baseUrl } from '../utils/url';
 
 const year = new Date().getFullYear();
@@ -88,8 +89,12 @@ const navCols = [
         <h3 class="text-sm font-bold uppercase tracking-wider text-white">Contact</h3>
         <ul class="mt-3 space-y-2 text-sm">
           <li>
-            <a href={`tel:${client.phoneForTel}`} class="transition-colors hover:text-white">
+            <a href={telUrl()} class="transition-colors hover:text-white">
               {client.phoneFormatted}
+            </a>
+            <span class="text-surface/40"> · </span>
+            <a href={smsUrl()} class="transition-colors hover:text-white">
+              send an SMS
             </a>
           </li>
           <li>

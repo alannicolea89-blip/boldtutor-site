@@ -9,6 +9,7 @@ import InPersonBadge from '../../components/InPersonBadge.astro';
 import DiscountCallout from '../../components/DiscountCallout.astro';
 import CancellationPolicy from '../../components/CancellationPolicy.astro';
 import { baseUrl } from '../../utils/url';
+import { whatsappUrl } from '../../utils/contact';
 
 const description = 'English tutoring for Years 7 to 10 in Sydney and online. One-on-one support for reading comprehension, essay writing, creative writing, and school exam preparation.';
 
@@ -89,7 +90,7 @@ const advantages = [
       </div>
 
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('English tutoring for Years 7 to 10')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -245,7 +246,7 @@ const advantages = [
     title="Book your English session today"
     description="Need help with high school English from Years 7 to 10? Book on WhatsApp."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('English tutoring for Years 7 to 10')}
   />
 
   <Footer slot="footer" />

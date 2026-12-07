@@ -7,6 +7,7 @@ import Services from '../../components/Services.astro';
 import CTA from '../../components/CTA.astro';
 import { subjectTiles } from '../../config/images';
 import { baseUrl } from '../../utils/url';
+import { whatsappUrl } from '../../utils/contact';
 
 const subjects = [
   {
@@ -166,7 +167,7 @@ const subjects = [
     title="Ready to book a tutoring session?"
     description="Book your session or ask about subject availability, online tutoring, and Sydney locations."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('tutoring with Boldtutor')}
   />
 
   <Footer slot="footer" />

@@ -8,6 +8,7 @@ import { baseUrl } from '../../utils/url';
 import { reviewRatingSchema } from '../../utils/reviewSchema';
 import InPersonBadge from '../../components/InPersonBadge.astro';
 import InPersonNote from '../../components/InPersonNote.astro';
+import { whatsappUrl } from '../../utils/contact';
 
 const title = 'Primary School English Tutor Sydney — Years 3 to 6';
 const description = 'Private English tutoring for primary school students in Years 3 to 6, Sydney. NAPLAN preparation, selective school test readiness, reading comprehension, creative writing, spelling and grammar. Face-to-face in Sydney and online Australia-wide.';
@@ -222,7 +223,7 @@ const faqs = [
       </div>
       <InPersonNote />
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('primary school English tutoring')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -411,7 +412,7 @@ const faqs = [
     title="Book your child's tutoring session"
     description="Ready to get started? Message Boldtutor on WhatsApp to arrange your child's tutoring and get a tailored quote."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('primary school English tutoring')}
   />
 
   <Footer slot="footer" />

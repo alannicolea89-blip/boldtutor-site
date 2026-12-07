@@ -10,6 +10,7 @@ import DiscountCallout from '../../components/DiscountCallout.astro';
 import CancellationPolicy from '../../components/CancellationPolicy.astro';
 import { googleReviews } from '../../data/googleReviews';
 import { baseUrl } from '../../utils/url';
+import { whatsappUrl } from '../../utils/contact';
 
 const description = 'HSC English tutor in Sydney and online. Private English lessons for HSC Advanced, Standard, and Extension. English HSC study guide resources, exam preparation, and online tutoring — serving Glebe, Liverpool, Mortdale, and Western Sydney.';
 
@@ -80,7 +81,7 @@ const englishAdvantages = [
       </div>
 
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('HSC English tutoring')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -262,7 +263,7 @@ const englishAdvantages = [
     title="Book your HSC English session today"
     description="Need help with essays, module responses, or exam preparation? Book on WhatsApp."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('HSC English tutoring')}
   />
 
   <Footer slot="footer" />

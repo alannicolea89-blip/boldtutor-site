@@ -1,12 +1,13 @@
 ---
 import { googleReviews } from '../data/googleReviews';
+import { whatsappUrl } from '../utils/contact';
 
 interface Props {
   ctaLabel?: string;
   ctaHref?: string;
 }
 
-const { ctaLabel = 'Request a Quote', ctaHref = 'https://wa.me/61416419270' } = Astro.props;
+const { ctaLabel = 'Request a Quote', ctaHref = whatsappUrl('tutoring with Boldtutor') } = Astro.props;
 ---
 
 <section class="py-section bg-surface">

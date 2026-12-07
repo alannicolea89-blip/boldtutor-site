@@ -7,6 +7,7 @@ import CTA from '../components/CTA.astro';
 import { baseUrl } from '../utils/url';
 import InPersonBadge from '../components/InPersonBadge.astro';
 import InPersonNote from '../components/InPersonNote.astro';
+import { whatsappUrl } from '../utils/contact';
 
 const description = 'Private English tutor in Sydney. HSC English Advanced, Standard and Extension tutoring, high school English, NAPLAN prep and ESL lessons. Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -49,7 +50,7 @@ const englishReviews = [
       </div>
       <InPersonNote />
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('English tutoring')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote

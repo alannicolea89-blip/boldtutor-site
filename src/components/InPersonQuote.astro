@@ -4,6 +4,7 @@
  * Anchor id="in-person" is the link target used by InPersonBadge.astro.
  */
 import { pricing } from '../config/pricing';
+import { whatsappUrl } from '../utils/contact';
 
 interface Props {
   class?: string;
@@ -38,7 +39,7 @@ const { heading, intro, reasonsIntro, reasons, outro } = pricing.inPerson;
   <div class="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
     <p class="text-sm leading-relaxed text-text-muted">{outro}</p>
     <a
-      href="https://wa.me/61416419270"
+      href={whatsappUrl('an in-person session in Sydney')}
       class="shrink-0 inline-flex items-center gap-2 rounded-lg border-2 border-primary px-5 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-fg"
     >
       Get an in-person quote

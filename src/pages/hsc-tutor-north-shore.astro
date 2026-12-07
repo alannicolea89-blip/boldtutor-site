@@ -7,6 +7,7 @@ import CTA from '../components/CTA.astro';
 import MapFacade from '../components/MapFacade.astro';
 import { googleReviews } from '../data/googleReviews';
 import { baseUrl } from '../utils/url';
+import { whatsappUrl } from '../utils/contact';
 
 const title = 'HSC English Tutor — North Shore Sydney';
 const description = 'Private HSC English tutor for North Shore students. Online sessions via Zoom for students at Normanhurst Boys High, Killara High, The Forest High and other North Shore schools. English Advanced, Standard, Extension, Society and Culture, Modern History.';
@@ -115,7 +116,7 @@ const faqs = [
         <span>No lock-in</span>
       </div>
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('HSC tutoring on the North Shore')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -312,7 +313,7 @@ const faqs = [
     title="Book your North Shore tutoring session"
     description="Online via Zoom, every day of the week. No lock-in, and you pay only for the sessions you book."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('HSC tutoring on the North Shore')}
   />
 
   <Footer slot="footer" />

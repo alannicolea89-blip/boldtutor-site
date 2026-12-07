@@ -9,6 +9,7 @@ import { googleReviews } from '../data/googleReviews';
 import { baseUrl } from '../utils/url';
 import InPersonBadge from '../components/InPersonBadge.astro';
 import InPersonNote from '../components/InPersonNote.astro';
+import { whatsappUrl } from '../utils/contact';
 
 const title = 'HSC English Tutor in Glebe';
 const description = 'Private HSC English tutor in Glebe and the Inner West. One-on-one tutoring for HSC English Advanced, Standard and Extension, university humanities, and high school English. Face-to-face in Glebe, Annandale, Newtown, Camperdown and surrounding suburbs. Online Australia-wide.';
@@ -120,7 +121,7 @@ const faqs = [
       </div>
       <InPersonNote />
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('English tutoring in Glebe and the Inner West')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -306,7 +307,7 @@ const faqs = [
     title="Book your Glebe tutoring session"
     description="Face-to-face in Glebe and the Inner West, or online Australia-wide. No lock-in, pay per session."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('English tutoring in Glebe and the Inner West')}
   />
 
   <Footer slot="footer" />

@@ -7,6 +7,7 @@ import CTA from '../../components/CTA.astro';
 import { baseUrl } from '../../utils/url';
 import InPersonBadge from '../../components/InPersonBadge.astro';
 import InPersonNote from '../../components/InPersonNote.astro';
+import { whatsappUrl } from '../../utils/contact';
 
 const description = 'Private Modern History tutor in Sydney and online. HSC essay writing, source analysis, Core Study, National Study, Peace and Conflict and Change in the Modern World. Glebe, Liverpool, Mortdale and Western Sydney.';
 
@@ -70,7 +71,7 @@ const faqs = [
       </div>
       <InPersonNote />
       <a
-        href="https://wa.me/61416419270"
+        href={whatsappUrl('Modern History tutoring')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
       >
         Request a Quote
@@ -310,7 +311,7 @@ const faqs = [
     title="Book your session today"
     description="Need help with Modern History? Book on WhatsApp."
     buttonText="Request a Quote"
-    buttonHref="https://wa.me/61416419270"
+    buttonHref={whatsappUrl('Modern History tutoring')}
   />
 
   <Footer slot="footer" />
