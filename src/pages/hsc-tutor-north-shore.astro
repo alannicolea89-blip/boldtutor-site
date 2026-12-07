@@ -7,15 +7,20 @@ import CTA from '../components/CTA.astro';
 import MapFacade from '../components/MapFacade.astro';
 import { googleReviews } from '../data/googleReviews';
 import { baseUrl } from '../utils/url';
+import InPersonBadge from '../components/InPersonBadge.astro';
+import InPersonNote from '../components/InPersonNote.astro';
 import { whatsappUrl } from '../utils/contact';
 
-const title = 'HSC English Tutor — North Shore Sydney';
-const description = 'Private HSC English tutor for North Shore students. Online sessions via Zoom for students at Normanhurst Boys High, Killara High, The Forest High and other North Shore schools. English Advanced, Standard, Extension, Society and Culture, Modern History.';
+const title = 'HSC English Tutor North Shore Sydney';
+const description = 'Private HSC English tutor for North Shore students. In-person sessions across Killara, Hornsby, Wahroonga, Turramurra and Chatswood, quoted individually, or online via Zoom every day. English Advanced, Standard, Extension, Society and Culture, Modern History.';
 
 const schools = [
   { name: 'Normanhurst Boys High School', suburb: 'Normanhurst' },
   { name: 'Killara High School', suburb: 'Killara' },
   { name: 'The Forest High School', suburb: 'Frenchs Forest' },
+  { name: 'Loreto Kirribilli', suburb: 'Kirribilli' },
+  { name: 'Mount St Benedict College', suburb: 'Pennant Hills' },
+  { name: 'Hornsby Girls High School', suburb: 'Hornsby' },
 ];
 
 const nearbySuburbs = [
@@ -33,25 +38,25 @@ const subjects = [
   { label: 'Modern History' },
   { label: 'High School English Years 7–11' },
   { label: 'NAPLAN Preparation' },
-  { label: 'Online Tutoring — Australia-wide' },
+  { label: 'Online tutoring, Australia-wide' },
 ];
 
 const faqs = [
   {
     question: 'Do you offer HSC English tutoring for North Shore students?',
-    answer: 'Yes. I tutor North Shore students via online sessions on Zoom, available every day of the week. I have worked with students from Normanhurst Boys High School, Killara High School, and The Forest High School, and am familiar with the demands of selective and comprehensive schools across the Upper and Lower North Shore.',
+    answer: 'Yes, both in person and online. In-person sessions are available across the Upper and Lower North Shore and are quoted individually, since the rate depends on travel to your suburb and the timeslot you need. Online sessions on Zoom are available every day of the week. I have worked with students from Normanhurst Boys High School, Killara High School, and The Forest High School, and am familiar with the demands of selective and comprehensive schools across the area.',
   },
   {
     question: 'Which schools on the North Shore do you support?',
-    answer: 'I have tutored students from Normanhurst Boys High School, Killara High School, and The Forest High School. I am also able to support students from other North Shore schools including Hornsby Girls High, James Ruse Agricultural High, Ku-ring-gai High, and independent schools across the area.',
+    answer: 'I have tutored students from Normanhurst Boys High School, Killara High School, and The Forest High School. I also support students from Loreto Kirribilli, Mount St Benedict College, Hornsby Girls High School, James Ruse Agricultural High, Ku-ring-gai High, Knox Grammar, Abbotsleigh, Pymble Ladies\' College, Barker College, and other North Shore schools.',
   },
   {
     question: 'Is face-to-face tutoring available on the North Shore?',
-    answer: 'Online tutoring via Zoom is the primary delivery for North Shore students. It offers the same structured, one-on-one sessions as face-to-face tutoring — essay feedback, close analysis, exam preparation — without the travel overhead. For students who strongly prefer in-person sessions, contact me to discuss availability. In-person sessions are quoted individually and booked for a minimum of 90 minutes, because travel to your suburb and the timeslot you need both affect the rate.',
+    answer: 'Yes. I travel to students across the North Shore for in-person sessions at your home, a local library, or another quiet place that suits you. Because the North Shore sits a distance from the suburbs I am based in on a given day, in-person sessions here are quoted individually and booked for a minimum of 90 minutes, with travel and the timeslot you need priced into the quote. Message me with your suburb and preferred times and you will receive a fixed rate before anything is booked. Many North Shore families still choose online for the flexibility it gives around school sport and co-curriculars.',
   },
   {
     question: 'What subjects are available for North Shore HSC students?',
-    answer: 'All subjects are available online: HSC English Advanced, Standard, Extension 1 and 2, Society and Culture (including PIP support), Modern History, high school English for Years 7 to 11, and NAPLAN preparation. Online rates are tiered by year level, from $55 per hour for primary English up to $75 per hour for Year 12 HSC English, with Society and Culture priced by service type. The full list is on the prices page.',
+    answer: 'Every subject is available either way: HSC English Advanced, Standard, Extension 1 and 2, Society and Culture (including PIP support), Modern History, high school English for Years 7 to 11, and NAPLAN preparation. Online rates are tiered by year level, from $55 per hour for primary English up to $75 per hour for Year 12 HSC English, with Society and Culture priced by service type. The full list is on the prices page.',
   },
   {
     question: 'How do online HSC tutoring sessions work?',
@@ -79,6 +84,9 @@ const faqs = [
           { '@type': 'City', name: 'Hornsby' },
           { '@type': 'City', name: 'Chatswood' },
           { '@type': 'City', name: 'St Ives' },
+          { '@type': 'City', name: 'Wahroonga' },
+          { '@type': 'City', name: 'Turramurra' },
+          { '@type': 'City', name: 'Kirribilli' },
         ],
       },
       {
@@ -99,22 +107,25 @@ const faqs = [
   <!-- Intro -->
   <section class="py-section">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-      <span class="text-topper font-bold uppercase tracking-widest text-accent">Online · Available every day</span>
-      <h1 class="mt-2 font-heading text-h2 font-bold uppercase text-text">HSC English Tutor — North Shore Sydney</h1>
+      <span class="text-topper font-bold uppercase tracking-widest text-accent">In-person &amp; online · Every day</span>
+      <h1 class="mt-2 font-heading text-h2 font-bold uppercase text-text">HSC English Tutor, North Shore Sydney</h1>
       <p class="mt-4 text-text-muted leading-relaxed">
         North Shore students tend to be academically capable but face intense competition — whether they're in selective cohorts at Normanhurst or Killara, or comprehensive schools like The Forest High. The gap between a Band 5 and a Band 6 in HSC English often comes down to essay structure, the quality of textual analysis, and knowing exactly what markers are looking for. That's what sessions focus on.
       </p>
       <p class="mt-3 text-text-muted leading-relaxed">
-        Tutoring for North Shore students runs online via Zoom, available every day of the week. Online sessions cover everything face-to-face does: essay drafting and feedback, close analysis of prescribed texts, exam preparation, and PIP support for Society and Culture students. There is no travel overhead, and sessions can be booked flexibly around school sport, co-curricular commitments, and assessment calendars.
+        Sessions run in person across the Upper and Lower North Shore, or online via Zoom every day of the week. In-person sessions are quoted individually, because the North Shore sits a distance from the suburbs I am based in on a given day, and the quote reflects that travel along with the timeslot you need. Online sessions cover everything in-person sessions do, namely essay drafting and feedback, close analysis of prescribed texts, exam preparation, and PIP support for Society and Culture students, and they can be booked flexibly around school sport, co-curricular commitments, and assessment calendars.
       </p>
       <p class="mt-3 text-text-muted leading-relaxed">
-        I have tutored students from Normanhurst Boys High School, Killara High School, and The Forest High School, and understand the specific texts and modules they encounter across Years 11 and 12.
+        I have tutored students from Normanhurst Boys High School, Killara High School, and The Forest High School, and understand the specific texts and modules they encounter across Years 11 and 12. Enquiries also come regularly from Loreto Kirribilli, Mount St Benedict College, Hornsby Girls High School, and the Wahroonga and Turramurra schools.
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
         <span>From $55 / hr online</span>
         <span class="text-border">·</span>
+        <InPersonBadge />
+        <span class="text-border">·</span>
         <span>No lock-in</span>
       </div>
+      <InPersonNote />
       <a
         href={whatsappUrl('HSC tutoring on the North Shore')}
         class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
@@ -156,14 +167,14 @@ const faqs = [
         <div>
           <span class="text-topper font-bold uppercase tracking-widest text-accent">Coverage</span>
           <h2 class="mt-1 font-heading text-h2 font-bold uppercase text-text">Suburbs covered</h2>
-          <p class="mt-3 mb-5 text-sm leading-relaxed text-text-muted">Online sessions available for students across the Upper and Lower North Shore:</p>
+          <p class="mt-3 mb-5 text-sm leading-relaxed text-text-muted">In-person sessions by arrangement, and online sessions every day, across the Upper and Lower North Shore:</p>
           <div class="flex flex-wrap gap-2">
             {nearbySuburbs.map((suburb) => (
               <span class="rounded-full border border-border bg-white px-3 py-1 text-sm text-text shadow-sm">{suburb}</span>
             ))}
           </div>
           <p class="mt-5 text-sm leading-relaxed text-text-muted">
-            Online tutoring is available for students anywhere in NSW and Australia-wide. If you are on the North Shore and prefer face-to-face sessions, contact me via WhatsApp to discuss scheduling and to receive an in-person quote.
+            For in-person sessions, message me with your suburb and preferred times and you will receive a fixed quote before anything is booked. Online tutoring is available for students anywhere in NSW and Australia-wide, every day of the week.
           </p>
         </div>
 
@@ -295,6 +306,7 @@ const faqs = [
           <ul class="mt-4 space-y-2">
             {[
               { label: 'Mortdale & St George', href: '/hsc-tutor-mortdale' },
+              { label: 'Sydney CBD & Inner City', href: '/english-tutor-sydney-cbd' },
               { label: 'Liverpool & South West Sydney', href: '/english-tutor-liverpool' },
               { label: 'Western Sydney', href: '/hsc-tutor-western-sydney' },
               { label: 'Glebe & Inner West', href: '/english-tutor-glebe' },
@@ -311,7 +323,7 @@ const faqs = [
 
   <CTA
     title="Book your North Shore tutoring session"
-    description="Online via Zoom, every day of the week. No lock-in, and you pay only for the sessions you book."
+    description="In person across the North Shore, quoted individually, or online via Zoom every day of the week. No lock-in, and you pay only for the sessions you book."
     buttonText="Request a Quote"
     buttonHref={whatsappUrl('HSC tutoring on the North Shore')}
   />
