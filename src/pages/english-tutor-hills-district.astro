@@ -1,0 +1,373 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Banner from '../components/Banner.astro';
+import CTA from '../components/CTA.astro';
+import MapFacade from '../components/MapFacade.astro';
+import InPersonBadge from '../components/InPersonBadge.astro';
+import InPersonNote from '../components/InPersonNote.astro';
+import CancellationPolicy from '../components/CancellationPolicy.astro';
+import { googleReviews } from '../data/googleReviews';
+import { whatsappUrl } from '../utils/contact';
+import { baseUrl } from '../utils/url';
+
+const title = 'English & HSC Tutor Hills District';
+const description = 'Private English and HSC tutor for the Hills District and North-West Sydney. Online sessions every day for students in Castle Hill, Baulkham Hills, Kellyville, Rouse Hill, Northmead and Carlingford. In-person visits available by arrangement, quoted with travel included.';
+
+const schools = [
+  { name: 'Baulkham Hills High School', suburb: 'Baulkham Hills' },
+  { name: 'Castle Hill High School', suburb: 'Castle Hill' },
+  { name: 'Northmead Creative and Performing Arts High School', suburb: 'Northmead' },
+  { name: 'Oakhill College', suburb: 'Castle Hill' },
+  { name: 'William Clarke College', suburb: 'Kellyville' },
+  { name: 'The Hills Grammar School', suburb: 'Kenthurst' },
+  { name: 'Gilroy Catholic College', suburb: 'Castle Hill' },
+  { name: 'Carlingford High School', suburb: 'Carlingford' },
+];
+
+const coverageSuburbs = [
+  'Castle Hill', 'Baulkham Hills', 'Bella Vista', 'Norwest', 'Kellyville',
+  'Rouse Hill', 'Beaumont Hills', 'Stanhope Gardens', 'Glenwood',
+  'Winston Hills', 'Northmead', 'Carlingford', 'Cherrybrook', 'Dural', 'Melrose Park',
+];
+
+const subjects = [
+  { label: 'HSC English Advanced' },
+  { label: 'HSC English Standard' },
+  { label: 'HSC English Extension 1 & 2' },
+  { label: 'Society and Culture (PIP)' },
+  { label: 'Modern History' },
+  { label: 'High School English Years 7–11' },
+  { label: 'Primary English and NAPLAN' },
+  { label: 'University humanities' },
+];
+
+const inPersonTerms = [
+  {
+    title: 'Quoted before anything is booked',
+    desc: 'You receive a fixed rate for the session, in writing, before the first booking. If the rate does not suit you, online sessions remain available at the published rate and nothing is lost.',
+  },
+  {
+    title: 'Travel is priced into the quote',
+    desc: 'The North-West sits well outside the suburbs I am based in on a given day, so a visit here is quoted higher than my other in-person areas. Some families prefer in-person enough to cover that, which is why the option stays open.',
+  },
+  {
+    title: 'A 90-minute minimum applies',
+    desc: 'Every in-person session is booked for at least 90 minutes. The travel makes a shorter visit impractical, and the extra time is enough to finish a full draft or a timed response in one sitting.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Do you tutor students in the Hills District and North-West Sydney?',
+    answer: 'Yes. Online sessions on Zoom run every day of the week and are what I recommend for this area, because they give you the full session rather than paying for the drive. In-person visits are available by arrangement and quoted with travel included.',
+  },
+  {
+    question: 'Will you come to Castle Hill, Kellyville or Rouse Hill in person?',
+    answer: 'Yes, where the quote suits you. The North-West is a long way from the suburbs I work from on a given day, so an in-person session here costs more than one in my regular areas, and it is booked for a minimum of 90 minutes. You receive the fixed rate before anything is booked, so there is no guesswork and no obligation.',
+  },
+  {
+    question: 'Why does an in-person session cost more in the North-West?',
+    answer: 'Because of travel, and nothing else. I am in the Greater Liverpool area on Monday, Friday, Saturday and Sunday, Mortdale on Tuesday and Wednesday, and Chippendale on Thursday. Reaching the Hills District means a long trip in each direction, and the quote reflects it honestly rather than hiding it in an inflated hourly rate for everyone.',
+  },
+  {
+    question: 'How do online sessions work?',
+    answer: 'Sessions run on Zoom with a shared screen and a shared Google Doc for essay feedback and annotations, and I send a written summary with next steps afterwards. For the writing-heavy parts of HSC English and Society and Culture this format works particularly well, because you keep the marked-up document to work from.',
+  },
+  {
+    question: 'What do online sessions cost?',
+    answer: 'Online rates are fixed and tiered by year level, from $55 per hour for primary English up to $75 per hour for Year 12 HSC English, with Society and Culture priced by service type. There are no lock-in term deposits, so you pay only for the sessions you book. The full breakdown is on the prices page.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schema={{
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['LocalBusiness', 'EducationalOrganization'],
+        name: 'Boldtutor',
+        telephone: '+61416419270',
+        email: 'contact@boldtutor.com.au',
+        url: 'https://boldtutor.com.au',
+        areaServed: [
+          { '@type': 'City', name: 'Castle Hill' },
+          { '@type': 'City', name: 'Baulkham Hills' },
+          { '@type': 'City', name: 'Kellyville' },
+          { '@type': 'City', name: 'Rouse Hill' },
+          { '@type': 'City', name: 'Northmead' },
+          { '@type': 'City', name: 'Carlingford' },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      },
+    ],
+  }}
+>
+  <Header slot="header" />
+
+  <Banner title="Tutor Hills District & North-West" />
+
+  <!-- Intro -->
+  <section class="py-section">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center">
+      <span class="text-topper font-bold uppercase tracking-widest text-accent">Online every day · In-person by arrangement</span>
+      <h1 class="mt-2 font-heading text-h2 font-bold uppercase text-text">English and HSC Tutor, Hills District and North-West Sydney</h1>
+      <p class="mt-4 text-text-muted leading-relaxed">
+        The Hills District holds some of the most competitive cohorts in the state, from the selective stream at Baulkham Hills High to the independent colleges along Old Northern Road. Marks here are rarely lost through lack of effort. They are lost on essay structure, on analysis that describes rather than argues, and on writing that falls apart under exam timing. That is what sessions work on.
+      </p>
+      <p class="mt-3 text-text-muted leading-relaxed">
+        Sessions for this area run online via Zoom, every day of the week, and for most families that is the sensible choice: you pay for the teaching rather than the drive. In-person visits are available as well, by arrangement. I am honest about what they cost here, and the terms are set out below so you can decide before you ask.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold text-accent">
+        <span>From $55 / hr online</span>
+        <span class="text-border">·</span>
+        <InPersonBadge />
+        <span class="text-border">·</span>
+        <span>No lock-in</span>
+      </div>
+      <InPersonNote />
+      <a
+        href={whatsappUrl('tutoring in the Hills District and North-West Sydney')}
+        class="mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-fg transition-opacity hover:opacity-90"
+      >
+        Request a Quote
+        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- In-person terms -->
+  <section class="py-section bg-surface">
+    <div class="mx-auto max-w-site px-4 sm:px-6">
+      <div class="mx-auto mb-8 max-w-2xl text-center">
+        <span class="text-topper font-bold uppercase tracking-widest text-accent">In person in the North-West</span>
+        <h2 class="mt-2 font-heading text-h2 font-bold uppercase text-text">If you want me at your door</h2>
+        <p class="mt-3 text-sm leading-relaxed text-text-muted">
+          Plenty of families would rather have a tutor in the room, and I am not going to pretend otherwise just because the drive is long. Here is exactly how an in-person session in the Hills District works, so you can judge it before you message.
+        </p>
+      </div>
+      <div class="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3">
+        {inPersonTerms.map(({ title: t, desc }) => (
+          <div class="rounded-xl border border-border bg-white p-6 shadow-sm">
+            <h3 class="font-heading text-base font-bold uppercase text-text">{t}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-muted">{desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mx-auto mt-6 max-w-4xl">
+        <CancellationPolicy />
+      </div>
+      <p class="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-text-muted">
+        Message me with your suburb, the subject and year group, and the times that suit, and you will have a fixed in-person rate to consider.
+        Prices for online sessions are published on the <a href={baseUrl('/prices')} class="font-semibold text-primary hover:underline">prices page</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Schools and Areas -->
+  <section class="py-section">
+    <div class="mx-auto max-w-site px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-2">
+
+        <!-- Schools -->
+        <div>
+          <span class="text-topper font-bold uppercase tracking-widest text-accent">Schools</span>
+          <h2 class="mt-1 font-heading text-h2 font-bold uppercase text-text">Schools in the area</h2>
+          <p class="mt-3 mb-5 text-sm leading-relaxed text-text-muted">Sessions are available for students at schools across the Hills District and North-West, including:</p>
+          <ul class="space-y-2">
+            {schools.map(({ name, suburb }) => (
+              <li class="flex items-start gap-3 rounded-lg border border-border bg-white px-4 py-3 text-sm shadow-sm">
+                <svg class="mt-0.5 size-4 shrink-0 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span><span class="font-semibold text-text">{name}</span><span class="text-text-muted">, {suburb}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Coverage -->
+        <div>
+          <span class="text-topper font-bold uppercase tracking-widest text-accent">Coverage</span>
+          <h2 class="mt-1 font-heading text-h2 font-bold uppercase text-text">Suburbs covered</h2>
+          <p class="mt-3 mb-5 text-sm leading-relaxed text-text-muted">Online sessions every day, and in-person visits by arrangement, across:</p>
+          <div class="flex flex-wrap gap-2">
+            {coverageSuburbs.map((suburb) => (
+              <span class="rounded-full border border-border bg-white px-3 py-1 text-sm text-text shadow-sm">{suburb}</span>
+            ))}
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-text-muted">
+            Parramatta, Blacktown, Merrylands and the rest of the central west are covered on the
+            <a href={baseUrl('/hsc-tutor-western-sydney')} class="font-semibold text-primary hover:underline">Western Sydney page</a>,
+            and Hornsby and the upper North Shore on the
+            <a href={baseUrl('/hsc-tutor-north-shore')} class="font-semibold text-primary hover:underline">North Shore page</a>.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Subjects -->
+  <section class="py-section bg-surface">
+    <div class="mx-auto max-w-site px-4 sm:px-6">
+      <div class="mx-auto mb-8 max-w-2xl text-center">
+        <span class="text-topper font-bold uppercase tracking-widest text-accent">Services</span>
+        <h2 class="mt-2 font-heading text-h2 font-bold uppercase text-text">Subjects available</h2>
+        <p class="mt-3 text-text-muted text-sm leading-relaxed">Every subject below is available online to Hills District students every day of the week, and in person by arrangement.</p>
+      </div>
+      <div class="mx-auto max-w-2xl">
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {subjects.map(({ label }) => (
+            <li class="flex items-center gap-3 rounded-lg border border-border bg-white px-4 py-3 text-sm font-medium text-text shadow-sm">
+              <svg class="size-5 shrink-0 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Reviews -->
+  <section class="py-section">
+    <div class="mx-auto max-w-site px-4 sm:px-6">
+      <div class="mb-5 flex items-center gap-3">
+        <a
+          href="https://www.google.com/search?q=boldtutor+reviews"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-3 hover:opacity-80 transition-opacity"
+          aria-label="See all Boldtutor Google reviews"
+        >
+          <svg class="size-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <h2 class="font-heading text-lg font-bold uppercase tracking-wide text-text">Google Reviews</h2>
+          <span class="mt-0.5 block text-xs text-text-muted">5.0 ★ average — view all on Google ↗</span>
+        </a>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {googleReviews.map(({ name, rating, quote }) => (
+          <div class="flex flex-col rounded-xl border border-border bg-white p-6 shadow-sm">
+            <div class="mb-3 flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
+              {Array.from({ length: rating }).map(() => (
+                <svg class="size-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+            <blockquote class="flex-1 text-sm leading-relaxed text-text-muted">&ldquo;{quote}&rdquo;</blockquote>
+            <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
+              <div class="flex items-center gap-2.5">
+                <div class="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">{name.charAt(0)}</div>
+                <span class="text-sm font-semibold text-text">{name}</span>
+              </div>
+              <span class="text-xs text-text-muted">Google Review</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-section bg-surface">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="mb-8 text-center">
+        <span class="text-topper font-bold uppercase tracking-widest text-accent">FAQ</span>
+        <h2 class="mt-2 font-heading text-h2 font-bold uppercase text-text">Common questions</h2>
+      </div>
+      <div class="space-y-3">
+        {faqs.map(({ question, answer }, i) => (
+          <details class="rounded-lg border border-border bg-white p-5 shadow-sm" open={i === 0}>
+            <summary class="cursor-pointer list-none font-heading text-base font-semibold text-text">{question}</summary>
+            <p class="mt-3 text-sm leading-relaxed text-text-muted">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="pb-section">
+    <div class="mx-auto max-w-site px-4 sm:px-6 pt-section">
+      <MapFacade
+        src="https://maps.google.com/maps?q=Castle+Hill+NSW+2154&t=&z=12&ie=UTF8&iwloc=&output=embed"
+        title="Hills District and North-West Sydney tutoring area map"
+        suburb="Hills District & North-West"
+      />
+    </div>
+  </section>
+
+  <!-- Internal links -->
+  <section class="py-section bg-surface">
+    <div class="mx-auto max-w-site px-4 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div>
+          <span class="text-topper font-bold uppercase tracking-widest text-accent">Subjects</span>
+          <h2 class="mt-1 font-heading text-h2 font-bold uppercase text-text">Subject pages</h2>
+          <ul class="mt-4 space-y-2">
+            {[
+              { label: 'HSC English Advanced', href: '/subjects/english-advanced' },
+              { label: 'HSC English Standard', href: '/subjects/english-standard' },
+              { label: 'HSC English Extension', href: '/subjects/english-extension' },
+              { label: 'Society & Culture', href: '/subjects/society-and-culture' },
+              { label: 'Modern History', href: '/subjects/modern-history' },
+              { label: 'Primary school English', href: '/subjects/primary-school-english' },
+            ].map(({ label, href }) => (
+              <li>
+                <a href={baseUrl(href)} class="text-sm font-medium text-primary hover:underline">{label} →</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <span class="text-topper font-bold uppercase tracking-widest text-accent">Other areas</span>
+          <h2 class="mt-1 font-heading text-h2 font-bold uppercase text-text">Also serving</h2>
+          <ul class="mt-4 space-y-2">
+            {[
+              { label: 'Western Sydney', href: '/hsc-tutor-western-sydney' },
+              { label: 'North Shore', href: '/hsc-tutor-north-shore' },
+              { label: 'Sydney CBD & Inner City', href: '/english-tutor-sydney-cbd' },
+              { label: 'Glebe & Inner West', href: '/english-tutor-glebe' },
+              { label: 'Mortdale & St George', href: '/hsc-tutor-mortdale' },
+              { label: 'Liverpool & South West Sydney', href: '/english-tutor-liverpool' },
+            ].map(({ label, href }) => (
+              <li>
+                <a href={baseUrl(href)} class="text-sm font-medium text-primary hover:underline">{label} →</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Book a Hills District session"
+    description="Online via Zoom every day of the week, at published rates. In-person visits by arrangement, quoted with travel included."
+    buttonText="Request a Quote"
+    buttonHref={whatsappUrl('tutoring in the Hills District and North-West Sydney')}
+  />
+
+  <Footer slot="footer" />
+</BaseLayout>
