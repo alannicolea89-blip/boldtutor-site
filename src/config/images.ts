@@ -69,7 +69,14 @@ export const aboutImage: ImageMetadata | undefined = undefined;
 // ── Brand ─────────────────────────────────────────────────────────────────────
 // Header logo. Kept here (not in public/) so Astro emits hashed, right-sized
 // WebP variants that the immutable /_astro/* cache header can cover.
-import logoFile from '../assets/images/brand/boldtutor-logo.jpeg';
+//
+// boldtutor-logo.png is the original artwork with the blank canvas trimmed off
+// and the white background replaced by transparency: the supplied JPEG was
+// 600x328 holding 455x110 of actual lettering, so three quarters of every
+// header slot was spent on nothing. The untouched JPEG stays beside it as
+// boldtutor-logo-source.jpeg. Neither is a true vector; if the original
+// vector file ever turns up, prefer it.
+import logoFile from '../assets/images/brand/boldtutor-logo.png';
 export const logoImage: ImageMetadata = logoFile;
 
 // Portrait on the About page.
